@@ -1,1 +1,104 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJ Swapnya AI Editor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090a0e;color:white;font-family:Arial;padding:20px}
+h1{color:#ffc44d;text-align:center}
+p{text-align:center;color:#aaa}
+.panel{background:#171923;padding:17px;border-radius:18px;margin:16px 0}
+label{display:block;margin:14px 0 7px;color:#ffc44d}
+input,textarea,select{width:100%;padding:13px;background:#252837;color:white;border:1px solid #444;border-radius:9px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#ffc44d;color:#111;font-weight:bold;margin-top:15px}
+#preview{height:470px;background:linear-gradient(140deg,#24202c,#090a0e);border-radius:16px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;overflow:hidden;text-align:center}
+#photo{max-width:85%;max-height:65%;object-fit:contain;border-radius:12px}
+#wave{color:#ffc44d;letter-spacing:3px;margin:12px;font-size:22px}
+#caption{font-size:23px;font-weight:bold;text-shadow:0 2px 8px black;padding:12px;min-height:55px}
+.brand{position:absolute;bottom:14px;color:#ffc44d;font-size:12px;letter-spacing:2px}
+.pop{animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.glow{animation:glow 1.5s infinite alternate}
+@keyframes glow{to{text-shadow:0 0 18px #ffc44d;color:#ffc44d}}
+.slide{animation:slide .6s}
+@keyframes slide{from{transform:translateY(25px);opacity:0}to{transform:translateY(0);opacity:1}}
+</style>
+</head>
+<body>
+<h1>DJ SWAPNYA AI EDITOR</h1>
+<p>Your Music. Your Photo. Your Style.</p>
+
+<div class="panel">
+<label>Upload Your Photo</label>
+<input type="file" id="image" accept="image/*">
+
+<label>Upload Song</label>
+<input type="file" id="song" accept="audio/*">
+
+<label>Song Name</label>
+<input id="songname" placeholder="Enter song name">
+
+<label>Lyrics / Captions</label>
+<textarea id="lyrics" rows="4" placeholder="Paste your lyrics here. One line at a time."></textarea>
+
+<label>Caption Animation</label>
+<select id="animation">
+<option value="pop">Word Pop</option>
+<option value="glow">Neon Glow</option>
+<option value="slide">Smooth Slide</option>
+</select>
+
+<button onclick="makePreview()">CREATE MUSIC PREVIEW</button>
+</div>
+
+<div class="panel">
+<h3>LIVE PREVIEW</h3>
+<div id="preview">
+<img id="photo" hidden>
+<div id="wave">▂ ▄ ▆ ▃ ▇ ▅ ▂ ▆</div>
+<div id="caption">Your Lyrics Here</div>
+<div class="brand">DJ_SWAPNYA_EDITZ_07</div>
+</div>
+<audio id="player" controls style="width:100%;margin-top:15px"></audio>
+<button onclick="playCaptions()">PLAY CAPTIONS</button>
+</div>
+
+<script>
+let lines=[],timer;
+image.onchange=()=>{
+ if(image.files[0]){
+ photo.src=URL.createObjectURL(image.files[0]);
+ photo.hidden=false;
+ }
+};
+song.onchange=()=>{
+ if(song.files[0]) player.src=URL.createObjectURL(song.files[0]);
+};
+function makePreview(){
+ lines=lyrics.value.split('\n').filter(x=>x.trim());
+ if(!lines.length){alert("Please enter lyrics or captions first.");return;}
+ caption.textContent=lines[0];
+ caption.className=animation.value;
+}
+function playCaptions(){
+ if(!lines.length){makePreview();if(!lines.length)return;}
+ clearInterval(timer);
+ let i=0;
+ caption.textContent=lines[0];
+ caption.className=animation.value;
+ timer=setInterval(()=>{
+ i++;
+ if(i>=lines.length){clearInterval(timer);return;}
+ caption.textContent=lines[i];
+ caption.className="";
+ void caption.offsetWidth;
+ caption.className=animation.value;
+ },3000);
+}
+</script>
+</body>
+</html>
+
